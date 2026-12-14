@@ -11,7 +11,7 @@ from .views import (
     RawgProxyView,
     GamingNewsView,
     CreateRentalOrderView, UpdateRentalStatusView, MyRentalsView, MyLentItemsView,
-    VerifyRentalPaymentView, VerifyHandoverOTPView, make_me_admin, RaiseDisputeView,
+    VerifyRentalPaymentView, VerifyHandoverOTPView, RaiseDisputeView,
     PayoutDetailsView
 )
 from .admin_views import (
@@ -65,9 +65,6 @@ urlpatterns = [
 
     # ── Gaming News (NewsAPI proxy) ──────────────────────────
     path('gaming-news/', GamingNewsView.as_view(), name='gaming-news'),
-
-    # ── Temporary Admin Endpoint ─────────────────────────────
-    path('make-me-admin/', make_me_admin, name='make-me-admin'),
 
     # ── Admin Endpoints ──────────────────────────────────────
     path('admin/stats/', AdminDashboardStatsView.as_view(), name='admin-stats'),
